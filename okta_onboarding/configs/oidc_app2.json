@@ -1,0 +1,22 @@
+{
+  "app_label":     "OIDC App 2",
+  "oidc_app_type": "spa",
+
+  "redirect_uris":             ["https://app2.example.com/callback"],
+  "post_logout_redirect_uris": ["https://app2.example.com/logout"],
+  "grant_types": ["authorization_code", "refresh_token"],
+
+  "auth_server_name":      "Shared OIDC Auth Server",
+  "auth_server_audiences": ["api://shared"],
+
+  "scopes": [
+    { "name": "read:app2", "description": "App 2 read scope", "consent": "IMPLICIT" }
+  ],
+
+  "claims": [
+    { "name": "groups", "valueType": "GROUPS", "value": ".*", "group_filter_type": "REGEX", "claimType": "IDENTITY", "alwaysIncludeInToken": true }
+  ],
+
+  "users":  [{ "login": "Frank.Boone@atko.email" }],
+  "groups": [{ "name": "IT Admins" }]
+}

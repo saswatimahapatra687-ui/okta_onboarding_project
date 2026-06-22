@@ -1,0 +1,26 @@
+{
+  "app_label":     "My React SPA",
+  "oidc_app_type": "spa",
+
+  "redirect_uris":             ["https://myapp.com/callback"],
+  "post_logout_redirect_uris": ["https://myapp.com/logout"],
+  "pkce_required": true,
+
+  "grant_types": ["authorization_code", "refresh_token"],
+
+  "auth_server_name":      "My App Auth Server",
+  "auth_server_audiences": ["api://myapp"],
+
+  "scopes": [
+    { "name": "read:profile", "description": "Read user profile", "consent": "IMPLICIT" }
+  ],
+
+  "claims": [
+    { "name": "department", "valueType": "EXPRESSION", "value": "user.department", "claimType": "RESOURCE" },
+    { "name": "groups", "valueType": "GROUPS", "value": ".*", "group_filter_type": "REGEX", "claimType": "IDENTITY", "alwaysIncludeInToken": true }
+  ],
+
+  "groups": [
+    { "name": "IT Admins" }
+  ]
+}

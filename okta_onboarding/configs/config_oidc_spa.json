@@ -1,0 +1,72 @@
+{
+  "_comment": "Sample OIDC config for a Single-Page Application (SPA / public client using PKCE). No client_secret is issued.",
+
+  "app_label":     "My React SPA (OIDC)",
+  "oidc_app_type": "spa",
+
+  "redirect_uris":             ["https://myspa.example.com/callback"],
+  "post_logout_redirect_uris": ["https://myspa.example.com/logout"],
+
+  "grant_types": ["authorization_code", "refresh_token"],
+
+  "token_endpoint_auth_method": "none",
+
+  "consent_method": "TRUSTED",
+
+  "auth_server_name":        "My SPA Auth Server",
+  "auth_server_description": "Custom authorization server for My React SPA",
+  "auth_server_audiences":   ["api://myspa"],
+
+  "scopes": [
+    {
+      "name":        "read:profile",
+      "displayName": "Read Profile",
+      "description": "Read the user's profile information",
+      "consent":     "IMPLICIT"
+    },
+    {
+      "name":        "read:data",
+      "displayName": "Read Data",
+      "description": "Read application data on behalf of the user",
+      "consent":     "IMPLICIT"
+    }
+  ],
+
+  "claims": [
+    {
+      "name":                 "department",
+      "valueType":            "EXPRESSION",
+      "value":                "user.department",
+      "claimType":            "RESOURCE",
+      "alwaysIncludeInToken": false
+    },
+    {
+      "name":                 "groups",
+      "valueType":            "GROUPS",
+      "value":                ".*",
+      "group_filter_type":    "REGEX",
+      "claimType":            "IDENTITY",
+      "alwaysIncludeInToken": true
+    }
+  ],
+
+  "policy_name":        "My SPA Access Policy",
+  "policy_description": "Token access policy for My React SPA",
+  "policy_priority":    1,
+
+  "policy_rules": [
+    {
+      "name":                        "Default Rule",
+      "priority":                    1,
+      "grantTypes":                  ["authorization_code"],
+      "scopes":                      ["*"],
+      "groups":                      ["EVERYONE"],
+      "accessTokenLifetimeMinutes":  60,
+      "refreshTokenLifetimeMinutes": 0,
+      "refreshTokenWindowMinutes":   10080
+    }
+  ],
+
+  "users":  [{ "login": "Chelsea.Schwant@atko.email" }],
+  "groups": [{ "name": "Purchasing" }]
+}

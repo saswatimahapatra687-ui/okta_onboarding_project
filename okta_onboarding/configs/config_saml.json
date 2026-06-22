@@ -1,0 +1,37 @@
+{
+  "app_label": "My Splunk SAML App",
+
+  "name_id_template": "${user.userName}",
+  "response_signed":  true,
+  "assertion_signed": true,
+  "signature_algorithm": "RSA_SHA256",
+  "digest_algorithm":    "SHA256",
+
+  "attribute_statements": [
+    { "name": "email",      "value": "user.email" },
+    { "name": "firstName",  "value": "user.firstName" },
+    { "name": "lastName",   "value": "user.lastName" },
+    { "name": "department", "value": "user.department" },
+    { "name": "groups",     "type": "GROUP", "filterType": "REGEX", "filterValue": ".*" }
+  ],
+
+  "sign_on_policy": {
+    "name": "My Splunk SAML App Sign-On Policy",
+    "description": "Default sign-on policy for My Splunk SAML App",
+    "rules": [
+      {
+        "name":             "Default Rule",
+        "access":           "ALLOW",
+        "factor_mode":      "1FA",
+        "re_auth_interval": "PT12H",
+        "priority":         1
+      }
+    ]
+  },
+
+  "users":  [{ "login": "Frank.Boone@atko.email" }],
+
+  "groups": [
+    { "name": "IT Admins" }
+  ]
+}

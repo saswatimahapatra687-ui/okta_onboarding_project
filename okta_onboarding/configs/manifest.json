@@ -1,0 +1,11 @@
+[
+  { "type": "saml", "config": "configs/saml_app1.json", "sp_metadata": "metadata/saml_app1.xml", "output_dir": "okta_output/saml_app1" },
+  { "type": "saml", "config": "configs/saml_app2.json", "sp_metadata": "metadata/saml_app2.xml", "output_dir": "okta_output/saml_app2" },
+  { "type": "saml", "config": "configs/saml_app3.json", "sp_metadata": "metadata/saml_app3.xml", "output_dir": "okta_output/saml_app3" },
+  { "type": "saml", "config": "configs/saml_app4.json", "sp_metadata": "metadata/saml_app4.xml", "output_dir": "okta_output/saml_app4" },
+
+  { "type": "oidc", "config": "configs/oidc_app1.json", "output_dir": "okta_output/oidc_app1" },
+  { "type": "oidc", "config": "configs/oidc_app2.json", "output_dir": "okta_output/oidc_app2" },
+  { "type": "oidc", "config": "configs/oidc_app3.json", "output_dir": "okta_output/oidc_app3" },
+  { "type": "oidc", "config": "configs/oidc_app4.json", "output_dir": "okta_output/oidc_app4" }
+]

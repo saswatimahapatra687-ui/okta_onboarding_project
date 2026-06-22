@@ -1,0 +1,80 @@
+{
+  "_comment": "Sample OIDC config for a confidential Web application (server-side, e.g. Java / .NET / Python web app).",
+
+  "app_label":     "My Web App (OIDC)",
+  "oidc_app_type": "web",
+
+  "redirect_uris":             ["https://mywebapp.example.com/authorization-code/callback"],
+  "post_logout_redirect_uris": ["https://mywebapp.example.com/logout"],
+  "initiate_login_uri":        "https://mywebapp.example.com/login",
+
+  "grant_types": ["authorization_code", "refresh_token", "client_credentials"],
+
+  "token_endpoint_auth_method": "client_secret_basic",
+
+  "consent_method": "REQUIRED",
+
+  "auth_server_name":        "My Web App Auth Server",
+  "auth_server_description": "Custom authorization server for My Web App",
+  "auth_server_audiences":   ["api://mywebapp"],
+
+  "scopes": [
+    {
+      "name":        "read:profile",
+      "displayName": "Read Profile",
+      "description": "Read the user's profile information",
+      "consent":     "IMPLICIT"
+    },
+    {
+      "name":        "read:orders",
+      "displayName": "Read Orders",
+      "description": "Read order data on behalf of the user",
+      "consent":     "REQUIRED"
+    }
+  ],
+
+  "claims": [
+    {
+      "name":                 "department",
+      "valueType":            "EXPRESSION",
+      "value":                "user.department",
+      "claimType":            "RESOURCE",
+      "alwaysIncludeInToken": false
+    },
+    {
+      "name":                 "employee_id",
+      "valueType":            "EXPRESSION",
+      "value":                "user.employeeNumber",
+      "claimType":            "IDENTITY",
+      "alwaysIncludeInToken": true
+    },
+    {
+      "name":                 "groups",
+      "valueType":            "GROUPS",
+      "value":                ".*",
+      "group_filter_type":    "REGEX",
+      "claimType":            "IDENTITY",
+      "alwaysIncludeInToken": true
+    }
+  ],
+
+  "policy_name":        "My Web App Access Policy",
+  "policy_description": "Token access policy for My Web App",
+  "policy_priority":    1,
+
+  "policy_rules": [
+    {
+      "name":                        "Default Rule",
+      "priority":                    1,
+      "grantTypes":                  ["authorization_code", "client_credentials"],
+      "scopes":                      ["*"],
+      "groups":                      ["EVERYONE"],
+      "accessTokenLifetimeMinutes":  60,
+      "refreshTokenLifetimeMinutes": 0,
+      "refreshTokenWindowMinutes":   10080
+    }
+  ],
+
+  "users":  [{ "login": "Kim.Liu@atko.email" }],
+  "groups": [{ "name": "Purchasing" }]
+}

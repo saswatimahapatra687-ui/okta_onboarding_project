@@ -1,0 +1,19 @@
+{
+  "app_label": "SAML App 2",
+
+  "name_id_template": "${user.userName}",
+  "response_signed":  true,
+  "assertion_signed": true,
+  "signature_algorithm": "RSA_SHA256",
+  "digest_algorithm":    "SHA256",
+
+  "attribute_statements": [
+    { "name": "email",     "value": "user.email" },
+    { "name": "firstName", "value": "user.firstName" },
+    { "name": "lastName",  "value": "user.lastName" },
+    { "name": "groups",    "type": "GROUP", "filterType": "REGEX", "filterValue": ".*" }
+  ],
+
+  "users":  [{ "login": "Frank.Boone@atko.email" }],
+  "groups": [{ "name": "IT Admins" }]
+}

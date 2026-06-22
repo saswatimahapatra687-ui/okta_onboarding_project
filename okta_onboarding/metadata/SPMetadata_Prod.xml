@@ -1,0 +1,20 @@
+<md:EntityDescriptor entityID="splunkEntityId" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"><md:SPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol" AuthnRequestsSigned="true" WantAssertionsSigned="true"><md:KeyDescriptor><ds:KeyInfo><ds:X509Data><ds:X509Certificate>
+MIIDPTCCAiUCFH3Lzk8enYerP2vL1wcxb6pAGJSNMA0GCSqGSIb3DQEBCwUAMH8x
+CzAJBgNVBAYTAlVTMQswCQYDVQQIDAJDQTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNj
+bzEPMA0GA1UECgwGU3BsdW5rMRcwFQYDVQQDDA5TcGx1bmtDb21tb25DQTEhMB8G
+CSqGSIb3DQEJARYSc3VwcG9ydEBzcGx1bmsuY29tMB4XDTI2MDQxNTA5MjYzNVoX
+DTI5MDQxNDA5MjYzNVowNzEgMB4GA1UEAwwXU3BsdW5rU2VydmVyRGVmYXVsdENl
+cnQxEzARBgNVBAoMClNwbHVua1VzZXIwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw
+ggEKAoIBAQDBiCnWwe+dYANkUR7wD1cCGQSEebQ5pwqNvJe8o2QOOAwyu2lH4zPU
+HHbMJ/PyP/HXJ9q8yw4ME4VmGlwz0xZSuat2NMEDtqDK+Qf1jVUbRAr4hTEw6a2Y
+owe2PvVJO58Z0i/8p5BsirmQhOEz8kvU/SgqYD2Xn3+mt2YP/GtS/Qi5aTr/egAc
+04dak3VFuR8aqG5NN2XGqmOGq2rg7vAmsyJBPMF91s7qbtw1TgQ2baywDwb2J/cX
+cr6Ax3RPebuHkBRDIL47FbWpfliA8jf+lnj8NRXoCfykCnijrXM1jMo7pBbMrUb9
+suYzgiIq3ctiGrOmV7J6VhdQB/KttiVVAgMBAAEwDQYJKoZIhvcNAQELBQADggEB
+AMsdiyWE/7UP5Qe7KEnFKxleSxNpgGErr02+Mf7Kjd9XK3fv3hlTrZw1izuNIxIH
+BrpVTbJjSfetJ4OUIwliybSKRgSCM6UFDwodHDN/5IR1qT1NorlBCxTXGuPTJ4Ly
+ul0Viw0FJretrEbGKAMGJkzdSoazcbXvojo2ZZSERncLs9zG++VyJfRvHWrXvg6T
+qN620KzHiEmUMztpTwqFOru0MUWscqCvURFluN8BsFh0NetR6cvHrBZ+89IVvdn9
+dweoH0iMqngyO57VPhn2xdsnHQS/lqWyMfVgcONoUnet5b9Hml54+16l6mAVEPwT
+ncAgNbmnXNxdxHuTUzWmJJ0=
+</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://cowizmappdev11:8000/saml/logout"></md:SingleLogoutService><md:AssertionConsumerService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://cowizmappdev11:8000/saml/acs" index="0"></md:AssertionConsumerService></md:SPSSODescriptor></md:EntityDescriptor>
